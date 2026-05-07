@@ -1,16 +1,43 @@
-# React + Vite
+# Cyberpunk Rock Paper Scissors
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A futuristic reimagining of the classic Rock Paper Scissors game built using React and Vite.
 
-Currently, two official plugins are available:
+## Problem Statement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Traditional Rock Paper Scissors feels repetitive and visually outdated. This project transforms the classic game into a fast-paced cyberpunk battle experience with interactive gameplay, animations, and dynamic combat mechanics.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Player vs AI gameplay
+* Futuristic cyberpunk-themed UI
+* Health-based battle system
+* Combo streak mechanics
+* Random critical hit system
+* AI trash talk dialogues
+* Responsive design
+* Smooth hover animations and visual effects
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React
+* Vite
+* CSS3
+
+## Future Improvements
+
+* Multiplayer mode
+* Sound effects and background music
+* Difficulty levels
+* Online leaderboard
+* Advanced battle animations
+
+## Installation
+
+```bash id="d3bqj5"
+npm install
+npm run dev
+```
+
+## Live Demo
+
+https://cyberpunk-rock-paper-scissors.vercel.app/
