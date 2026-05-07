@@ -12,50 +12,39 @@
   --danger: #ff5b72;
   --success: #7cff76;
   --shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  min-height: 100%;
-  margin: 0;
-}
-
-body {
-  background: radial-gradient(circle at top left, rgba(84, 255, 255, 0.12), transparent 25%),
-    radial-gradient(circle at bottom right, rgba(255, 82, 197, 0.1), transparent 20%),
-    #060710;
-  color: var(--text);
-}
-
-button {
-  font: inherit;
 }
 
 .app-shell {
   min-height: 100vh;
+  width: 100%;
   padding: 24px;
   position: relative;
+  overflow-x: hidden;
 }
 
 .overlay-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle at 20% 20%, rgba(115, 51, 229, 0.08), transparent 20%),
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(115, 51, 229, 0.08), transparent 20%),
     radial-gradient(circle at 80% 15%, rgba(56, 237, 255, 0.1), transparent 15%);
 }
 
 .arena {
-  max-width: 1160px;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
   display: grid;
   gap: 24px;
+}
+
+.hero-panel,
+.footer-panel,
+.status-card,
+.result-card,
+.choice-panel {
+  backdrop-filter: blur(18px);
 }
 
 .hero-panel,
@@ -64,9 +53,13 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 24px 28px;
+  padding: 28px;
   border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.02)
+  );
   border: 1px solid rgba(125, 232, 255, 0.12);
   box-shadow: var(--shadow);
   position: relative;
@@ -74,12 +67,15 @@ button {
 
 .hero-panel::before,
 .footer-panel::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(circle at top left, rgba(81, 242, 255, 0.16), transparent 32%);
+  background:
+    radial-gradient(circle at top left,
+    rgba(81, 242, 255, 0.16),
+    transparent 32%);
 }
 
 .hero-panel > *,
@@ -88,8 +84,8 @@ button {
   z-index: 1;
 }
 
-.hero-panel .eyebrow {
-  margin: 0 0 10px;
+.eyebrow {
+  margin-bottom: 10px;
   font-size: 0.85rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -97,16 +93,15 @@ button {
 }
 
 .hero-panel h1 {
-  margin: 0;
-  font-size: clamp(2rem, 3vw, 3.2rem);
-  line-height: 1.02;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+  margin-bottom: 10px;
 }
 
 .subtitle {
-  margin: 10px 0 0;
-  max-width: 680px;
+  max-width: 700px;
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .ghost-button {
@@ -114,9 +109,9 @@ button {
   background: rgba(7, 14, 33, 0.84);
   color: var(--text);
   border-radius: 999px;
-  padding: 14px 22px;
+  padding: 14px 24px;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: 0.25s ease;
 }
 
 .ghost-button:hover {
@@ -127,7 +122,7 @@ button {
 
 .status-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(360px, 1.3fr) minmax(220px, 1fr);
+  grid-template-columns: minmax(220px, 1fr) minmax(360px, 1.4fr) minmax(220px, 1fr);
   gap: 24px;
 }
 
@@ -143,8 +138,6 @@ button {
 .status-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  align-items: center;
   margin-bottom: 18px;
 }
 
@@ -155,22 +148,17 @@ button {
   font-size: 0.78rem;
 }
 
-.status-head strong {
-  font-size: 1.15rem;
-}
-
 .health-bar {
   height: 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255,255,255,0.06);
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .health-fill {
   display: block;
   height: 100%;
-  border-radius: inherit;
   transition: width 0.4s ease;
 }
 
@@ -183,20 +171,17 @@ button {
 }
 
 .combo-text {
-  margin: 0;
   color: var(--muted);
-  font-size: 0.96rem;
 }
 
 .result-card {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .result-header {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
   color: var(--muted);
   font-size: 0.85rem;
   letter-spacing: 0.18em;
@@ -208,16 +193,14 @@ button {
 }
 
 .result-text {
-  min-height: 78px;
+  min-height: 90px;
   display: grid;
   align-content: center;
-  padding: 22px;
+  padding: 24px;
   border-radius: 24px;
   background: rgba(35, 47, 82, 0.9);
   border: 1px solid rgba(80, 230, 255, 0.12);
-  color: var(--text);
-  font-size: 1.05rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .result-text.animate {
@@ -225,17 +208,9 @@ button {
 }
 
 @keyframes pulseGlow {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(80, 230, 255, 0);
-  }
   50% {
     transform: scale(1.01);
     box-shadow: 0 0 30px rgba(80, 230, 255, 0.18);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(80, 230, 255, 0);
   }
 }
 
@@ -247,34 +222,31 @@ button {
 
 .move-chip {
   flex: 1;
-  padding: 14px 16px;
+  padding: 14px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
 .ai-chip {
-  background: rgba(255, 91, 114, 0.08);
+  background: rgba(255,91,114,0.08);
 }
 
 .move-chip span {
   display: block;
   color: var(--muted);
   font-size: 0.75rem;
-  text-transform: uppercase;
   letter-spacing: 0.18em;
 }
 
 .move-chip strong {
   display: block;
   margin-top: 8px;
-  font-size: 1.12rem;
+  font-size: 1.15rem;
 }
 
 .ai-talk {
-  margin: 0;
   color: #b4e9ff;
-  font-size: 0.95rem;
 }
 
 .choice-panel {
@@ -286,7 +258,7 @@ button {
 }
 
 .choice-label {
-  margin: 0 0 14px;
+  margin-bottom: 16px;
   color: var(--muted);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -303,18 +275,33 @@ button {
   border-radius: 22px;
   background: rgba(15, 24, 49, 0.95);
   color: var(--text);
-  padding: 20px 16px;
+  padding: 22px;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: 0.5s;
+}
+
+.choice-button:hover::before {
+  transform: translateX(100%);
 }
 
 .choice-button:hover:not(:disabled) {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.02);
   background: rgba(46, 79, 151, 0.95);
   box-shadow: 0 12px 35px rgba(68, 206, 255, 0.18);
 }
@@ -329,7 +316,9 @@ button {
 }
 
 .footer-panel {
+  display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .hint-card,
@@ -337,11 +326,11 @@ button {
   border-radius: 22px;
   padding: 22px;
   background: rgba(9, 16, 33, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255,255,255,0.06);
 }
 
 .hint-title {
-  margin: 0 0 10px;
+  margin-bottom: 10px;
   font-size: 0.95rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -350,7 +339,6 @@ button {
 
 .hint-card p,
 .tech-card p {
-  margin: 0;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -360,26 +348,23 @@ button {
   .footer-panel {
     grid-template-columns: 1fr;
   }
+
+  .hero-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 640px) {
-  .arena {
-    gap: 18px;
-  }
-
-  .hero-panel,
-  .footer-panel,
-  .status-card,
-  .result-card,
-  .choice-panel {
-    padding: 20px;
-  }
-
   .choice-row {
     grid-template-columns: 1fr;
   }
 
-  .choice-button {
-    padding: 18px;
+  .hero-panel h1 {
+    font-size: 2.5rem;
+  }
+
+  .app-shell {
+    padding: 16px;
   }
 }
